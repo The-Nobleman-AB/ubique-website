@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.env*.local
+
+# uploaded CVs
+/storage
+
+# local database
+*.db
+*.db-journal
+
+# generated prisma client
+/lib/generated

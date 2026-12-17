@@ -1,0 +1,213 @@
+// Ubique Systems — data model
+//
+// Provider is SQLite so the site runs with zero setup on a laptop. Every model
+// below is Postgres-compatible: switch `provider` to "postgresql" and point
+// DATABASE_URL at a managed instance to deploy. Nothing here uses a
+// SQLite-only type.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Someone who can sign in to /admin.
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("editor") // "owner" | "editor"
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+
+  sessions Session[]
+  notes    ApplicationNote[]
+  invites  AdminInvite[]     @relation("InvitesSent")
+}
+
+/// A signed-in browser session. Deleted on sign-out and swept when expired.
+model Session {
+  token     String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// A published (or draft) vacancy.
+model Job {
+  id     String @id @default(cuid())
+  /// URL segment — /careers/<slug>. Unique and stable once published.
+  slug   String @unique
+  title  String
+
+  /// The Nexus TR number, e.g. TRPD-26-04274. Unique so the feed can upsert on
+  /// it, and null for roles created by hand in the admin. Internal reference —
+  /// never rendered publicly, never in a URL.
+  nexusId String? @unique
+
+  /// SHA-256 of the publishable fields, supplied by the feed. When it matches
+  /// what we hold, the record is unchanged and the write is skipped — the same
+  /// job legitimately arrives four days running.
+  contentHash String?
+
+  department     String
+  location       String
+  employmentType String // Full Time | Contract | Part Time ...
+  workplace      String // On-site | Hybrid | Remote
+  experience     String
+
+  description String
+
+  /// JSON string arrays. SQLite has no native array type; Postgres would use
+  /// String[]. Read and written through the helpers in lib/jobs.ts so callers
+  /// always see real arrays.
+  responsibilities String @default("[]")
+  requirements     String @default("[]")
+  technologies     String @default("[]")
+  niceToHave       String @default("[]")
+
+  /// Supplied alongside the prose in `experience`, so roles can be filtered or
+  /// badged as "8+ years" without parsing a sentence.
+  experienceMin Int?
+  experienceMax Int?
+
+  /// DRAFT hides it everywhere. OPEN publishes it. CLOSED keeps the page
+  /// alive for existing links but stops applications.
+  status String @default("DRAFT")
+
+  postedAt     DateTime  @default(now())
+  validThrough DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  applications Application[]
+
+  @@index([status])
+  @@index([postedAt])
+  @@index([nexusId])
+}
+
+/// A candidate's submission against a job.
+model Application {
+  id        String @id @default(cuid())
+  /// Human-quotable reference shown to the candidate and in the notification.
+  reference String @unique
+
+  jobId String
+  job   Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  firstName String
+  lastName  String
+  email     String
+  phone     String
+  location  String
+
+  linkedin  String @default("")
+  coverNote String @default("")
+
+  /// CV lives on disk (or object storage); the row keeps the metadata.
+  cvFilename String
+  cvMimeType String
+  cvSize     Int
+  cvPath     String
+
+  consent Boolean @default(false)
+
+  /// Which wording the candidate agreed to — see lib/consent.ts. Null for
+  /// applications taken before versioning existed; deliberately not backfilled,
+  /// because we cannot know what those applicants actually saw.
+  consentTextVersion String?
+
+  /// Set when Nexus confirms it has stored both the application and the CV.
+  /// Null means still waiting to be collected, which is a state both sides
+  /// can query and alert on.
+  collectedAt DateTime?
+
+  /// NEW | REVIEWING | SHORTLISTED | INTERVIEWING | OFFERED | REJECTED | HIRED
+  status String @default("NEW")
+
+  /// Set when the notification email actually went out.
+  notifiedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notes ApplicationNote[]
+
+  @@index([jobId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([email])
+  /// Drives the Nexus collection query: uncollected, oldest first.
+  @@index([collectedAt, createdAt])
+}
+
+/// Recruiter comment on an application.
+model ApplicationNote {
+  id            String @id @default(cuid())
+  applicationId String
+  /// Null once the author's account is removed. Notes are institutional
+  /// record — losing a screening comment because someone left the company is
+  /// worse than showing "Removed user" against it.
+  authorId      String?
+
+  body String
+
+  createdAt DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  author      AdminUser?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([applicationId])
+}
+
+/// A pending invitation to join the admin.
+///
+/// Invites exist so an owner never has to know anyone else's password: the
+/// invitee follows a one-time link and sets their own. The link can be sent by
+/// any channel — it doesn't depend on the site's email being configured.
+model AdminInvite {
+  id    String @id @default(cuid())
+  email String @unique
+  name  String
+  role  String @default("editor")
+
+  /// Random, single-use, and the only thing that authorises acceptance.
+  token String @unique
+
+  invitedById String
+  invitedBy   AdminUser @relation("InvitesSent", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([expiresAt])
+}
+
+/// Newsletter signup from the site footer.
+model Subscriber {
+  id    String @id @default(cuid())
+  email String @unique
+
+  /// Which page they subscribed from — useful for judging what draws people in.
+  source String @default("footer")
+
+  /// Unsubscribe happens by token, never by guessing the row id.
+  unsubscribeToken String  @unique
+  unsubscribedAt   DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
