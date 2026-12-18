@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 import Logo from "./Logo";
-import { ExternalLink, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 
-import NewsletterSignup from "./NewsletterSignup";
 import { footerNavigation } from "@/data/navigation";
 import { countryCount, headquarters, regionalInboxes } from "@/data/offices";
 import { siteConfig } from "@/lib/site";
@@ -143,30 +142,6 @@ export default function Footer() {
             >
               Every office, address and number →
             </Link>
-          </div>
-        </div>
-
-        {/* -------------------------------------------------- newsletter */}
-
-        <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 lg:grid-cols-2">
-          <div>
-            <h2 className="eyebrow text-white/50">Stay in touch</h2>
-            <div className="mt-4 max-w-md">
-              <NewsletterSignup />
-            </div>
-          </div>
-
-          <div className="lg:justify-self-end">
-            <h2 className="eyebrow text-white/50">For contractors & clients</h2>
-            <a
-              href={siteConfig.external.timesheets}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="rounded-control mt-4 inline-flex items-center gap-2 border border-white/15 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/10"
-            >
-              Timesheet Portal
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
           </div>
         </div>
 

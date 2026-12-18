@@ -32,7 +32,7 @@ export const candidateSecurity = {
   headline: "Ubique Systems will never ask you for money",
 
   intro:
-    "People are pretending to be Ubique Systems employees, recruiters or representatives, and sometimes our clients. They send fake interview invitations, job offers and meeting invites, and ask candidates for money or personal information. Many of these messages come from the look-alike domain ubique-system.com, which is not connected to Ubique Systems in any way.",
+    "Fraudsters may impersonate Ubique Systems employees, recruiters or representatives, or our clients, to send fake interview invitations, job offers and meeting invites, and to ask candidates for money or personal information. Many of these messages come from look-alike domains such as ubique-system.com, which are not connected to Ubique Systems in any way.",
 
   genuine: [
     "Official emails come only from addresses ending in @ubique-systems.com. Check every letter.",
@@ -46,7 +46,7 @@ export const candidateSecurity = {
     "Ask for bank, card or payment details, or for passwords, PINs or one-time codes.",
     "Ask you to install remote-access apps on your phone or computer.",
     "Ask you to buy equipment, training or certification from a supplier we name.",
-    "Make job offers only through WhatsApp, Telegram, SMS or personal email accounts such as Gmail or Yahoo.",
+    "Interview candidates or make job offers only through WhatsApp, Telegram, SMS or personal email accounts such as Gmail or Yahoo.",
   ],
 
   warningSigns: [
@@ -57,6 +57,7 @@ export const candidateSecurity = {
     'You receive meeting, training or "knowledge transfer" invites from addresses you don\'t recognise.',
     "Payment is requested to a personal bank account or UPI ID.",
     "A familiar name is used: real names and job titles are often copied from LinkedIn onto look-alike email addresses.",
+    "A website that looks like ours but is not at ubique-systems.com. Check the address bar before you enter any details.",
   ],
 
   steps: [
