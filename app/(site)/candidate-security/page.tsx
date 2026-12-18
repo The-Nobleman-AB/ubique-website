@@ -1,28 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, CircleCheck, CircleX, Mail } from "lucide-react";
+import {
+  AlertTriangle,
+  Building2,
+  CircleCheck,
+  CircleX,
+  Mail,
+} from "lucide-react";
 
 import SenderCheck from "@/components/candidate-security/SenderCheck";
 import { candidateSecurity as cs } from "@/data/candidate-security";
 import { absoluteUrl } from "@/lib/site";
 
-/* Kept out of search on purpose: this page is for candidates we send here
-   (site notices, auto-replies, email signatures, LinkedIn), and it should
-   never surface for searches that pair our name with "fraud". It is not in
-   the sitemap either. */
+/* Indexed on purpose, as other firms do with their recruitment fraud pages:
+   candidates who search for the look-alike domain or a suspicious message
+   should land here. It is in the sitemap. */
 export const metadata: Metadata = {
-  title: "Candidate security",
+  title: "Recruitment fraud alert",
   description:
-    "How to recognise genuine contact from Ubique Systems recruiters and check a message you've received.",
+    "Ubique Systems never asks candidates for money and only emails from @ubique-systems.com. How to spot fake job offers, interview invites and look-alike domains, and how to check a message with us.",
   alternates: { canonical: absoluteUrl(cs.path) },
-  robots: { index: false, follow: true },
 };
 
 const verifyHref = `mailto:${cs.verifyEmail}?subject=${encodeURIComponent("Please verify this message")}`;
 
 export default function CandidateSecurityPage() {
   return (
-    <div data-nosnippet>
+    <div>
       {/* ------------------------------------------------------- hero */}
 
       <section className="bg-navy pt-20" data-surface="dark">
@@ -41,13 +45,13 @@ export default function CandidateSecurityPage() {
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-white/80">Candidate security</li>
+              <li className="text-white/80">Recruitment fraud alert</li>
             </ol>
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
-              <p className="eyebrow text-accent">Make sure it&rsquo;s really us</p>
+              <p className="eyebrow text-accent">Recruitment fraud alert</p>
 
               <h1 className="display-2 mt-4 font-bold text-white">
                 {cs.headline}
@@ -158,6 +162,140 @@ export default function CandidateSecurityPage() {
             </div>
           </div>
 
+          {/* ------------------------------------------- spot the difference */}
+
+          <div>
+            <p className="eyebrow text-brand">Spot the difference</p>
+            <h2 className="display-4 text-navy mt-3 font-bold">
+              One character can make a fake address look real
+            </h2>
+            <p className="text-muted mt-3 max-w-3xl leading-relaxed">
+              Look-alike domains are designed to be read quickly. Check the
+              complete address before you click, reply or enter any details.
+            </p>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {cs.spotTheDifference.lookalikes.map((item) => (
+                <div
+                  key={item.fake}
+                  className="rounded-card border-line border p-6"
+                >
+                  <p className="text-xs font-semibold tracking-wide text-[#b42318] uppercase">
+                    Look-alike, not us
+                  </p>
+                  <p className="text-navy mt-2 font-mono text-lg break-all">
+                    {item.fake}
+                  </p>
+                  <p className="text-muted mt-2 text-sm leading-relaxed">
+                    {item.why}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-card border-line mt-4 border p-6">
+              <p className="text-xs font-semibold tracking-wide text-[#b42318] uppercase">
+                Deceptive web address
+              </p>
+              <p className="text-navy mt-2 font-mono text-base break-all md:text-lg">
+                ubique-systems.com.jobs-verification.
+                <span className="bg-warn/20 rounded px-1 font-bold">
+                  example.com
+                </span>
+              </p>
+              <ol className="text-muted mt-4 grid gap-3 text-sm leading-relaxed md:grid-cols-3">
+                {cs.spotTheDifference.deceptiveUrlPoints.map((point, i) => (
+                  <li key={point} className="flex gap-3">
+                    <span className="bg-navy flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white">
+                      {i + 1}
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="text-muted/80 mt-3 text-xs">
+              These addresses are illustrative examples of common tricks.
+            </p>
+          </div>
+
+          {/* ------------------------------------------- common scams */}
+
+          <div>
+            <p className="eyebrow text-brand">Common scams</p>
+            <h2 className="display-4 text-navy mt-3 font-bold">
+              What these scams usually look like
+            </h2>
+            <p className="text-muted mt-3 max-w-3xl leading-relaxed">
+              Fraud often looks ordinary at first. The giveaway is usually a
+              payment request, an unusual channel, a web address, urgency or a
+              request for sensitive information.
+            </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {cs.scenarios.map((item) => (
+                <li
+                  key={item.label}
+                  className="rounded-card border-line flex flex-col border p-6"
+                >
+                  <p className="text-warn flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
+                    <AlertTriangle size={14} aria-hidden="true" />
+                    {item.label}
+                  </p>
+                  <p className="text-navy mt-3 font-semibold">{item.title}</p>
+                  <p className="text-muted mt-2 text-sm leading-relaxed">
+                    {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* ------------------------------------------- anatomy of a scam */}
+
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-brand">Anatomy of a scam</p>
+              <h2 className="display-4 text-navy mt-3 font-bold">
+                How the warning signs show up together
+              </h2>
+              <p className="text-muted mt-3 leading-relaxed">
+                A fictional example, built from the kind of messages candidates
+                have reported to us.
+              </p>
+
+              <figure className="rounded-card border-danger/30 mt-6 border bg-[#fef3f2] p-6">
+                <figcaption className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                  <span className="text-navy font-semibold">
+                    {cs.anatomy.sender}
+                  </span>
+                  <span className="font-mono text-[#b42318]">
+                    &lt;{cs.anatomy.address}&gt;
+                  </span>
+                </figcaption>
+                <blockquote className="text-ink mt-3 leading-relaxed">
+                  {cs.anatomy.message}
+                </blockquote>
+                <p className="text-muted/80 mt-4 text-xs">
+                  Illustrative message. Not a real communication.
+                </p>
+              </figure>
+            </div>
+
+            <ol className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:pt-24">
+              {cs.anatomy.flags.map((flag, i) => (
+                <li key={flag.title} className="rounded-card bg-surface p-6">
+                  <span className="text-danger font-mono text-sm font-semibold">
+                    0{i + 1}
+                  </span>
+                  <p className="text-navy mt-2 font-semibold">{flag.title}</p>
+                  <p className="text-muted mt-1 text-sm leading-relaxed">
+                    {flag.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
           <div>
             <h2 className="display-4 text-navy font-bold">Warning signs</h2>
             <ul className="mt-5 grid gap-x-10 gap-y-3 md:grid-cols-2">
@@ -206,6 +344,45 @@ export default function CandidateSecurityPage() {
             <div className="md:pt-14">
               <SenderCheck />
             </div>
+          </div>
+
+          {/* ------------------------------------------- beyond recruitment */}
+
+          <div className="rounded-panel border-line grid gap-8 border p-8 md:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-brand flex items-center gap-2">
+                <Building2 size={14} aria-hidden="true" />
+                Clients, vendors and partners
+              </p>
+              <h2 className="display-4 text-navy mt-3 font-bold">
+                Impersonation isn&rsquo;t only aimed at candidates
+              </h2>
+              <p className="text-muted mt-3 leading-relaxed">
+                The same tricks can be used in business communication,
+                especially to redirect payments or collect fees. If anything
+                like this reaches you, check with your usual Ubique Systems
+                contact or write to{" "}
+                <a
+                  href={verifyHref}
+                  className="text-brand font-medium underline-offset-4 hover:underline"
+                >
+                  {cs.verifyEmail}
+                </a>{" "}
+                before you act.
+              </p>
+            </div>
+            <ul className="flex flex-col gap-3 lg:col-span-7">
+              {cs.beyondRecruitment.map((item) => (
+                <li key={item} className="text-muted flex gap-3 leading-relaxed">
+                  <CircleX
+                    size={18}
+                    aria-hidden="true"
+                    className="text-danger mt-1 shrink-0"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="rounded-card border-line border p-7 md:p-8">

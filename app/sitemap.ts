@@ -96,6 +96,7 @@ const staticRoutes: Entry[] = [
   { path: "/about/team", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about/responsibility", priority: 0.6, changeFrequency: "yearly" },
   { path: "/careers", priority: 0.9, changeFrequency: "daily" },
+  { path: "/candidate-security", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
   { path: "/insights", priority: 0.6, changeFrequency: "weekly" },
 

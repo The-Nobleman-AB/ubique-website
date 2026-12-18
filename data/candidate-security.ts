@@ -7,9 +7,9 @@
  * (headline, warning signs, evidence step, legal notice). Edit it here and
  * every placement updates.
  *
- * The page is deliberately kept out of search results (noindex, not in the
- * sitemap): it exists for candidates we send to it, not to rank for searches
- * that pair our name with "fraud".
+ * The page is indexed and in the sitemap, so candidates searching for the
+ * look-alike domain find it. The short notices elsewhere (alert bar, homepage,
+ * careers) keep data-nosnippet so they never become other pages' snippets.
  */
 
 export const candidateSecurity = {
@@ -27,7 +27,7 @@ export const candidateSecurity = {
    */
   verifyEmail: "info@ubique-systems.com",
 
-  lastUpdated: "2026-12-17",
+  lastUpdated: "2026-12-18",
 
   headline: "Ubique Systems will never ask you for money",
 
@@ -58,6 +58,116 @@ export const candidateSecurity = {
     "Payment is requested to a personal bank account or UPI ID.",
     "A familiar name is used: real names and job titles are often copied from LinkedIn onto look-alike email addresses.",
     "A website that looks like ours but is not at ubique-systems.com. Check the address bar before you enter any details.",
+  ],
+
+  /** Short line for the site-wide alert bar above the header. */
+  alertBar: {
+    long: "Fraud alert: Ubique Systems never asks for money at any stage of recruitment, and only emails from @ubique-systems.com.",
+    short: "Fraud alert: we never charge any fee.",
+  },
+
+  /** Illustrative look-alike tricks for the "Spot the difference" section. */
+  spotTheDifference: {
+    lookalikes: [
+      {
+        fake: "ubique-system.com",
+        why: "One missing letter: the \"s\" at the end of \"systems\". This is the domain being used to impersonate us now.",
+      },
+      {
+        fake: "ubique-systerns.com",
+        why: "\"rn\" placed together can look like \"m\" when you read quickly.",
+      },
+    ],
+    deceptiveUrl: "ubique-systems.com.jobs-verification.example.com",
+    deceptiveUrlPoints: [
+      "The address starts with \"ubique-systems.com\", so it looks familiar.",
+      "But the site really belongs to the name at the end, example.com, not to Ubique Systems.",
+      "Always read the complete address, not only the first familiar words.",
+    ],
+  },
+
+  /** Common scams, as cards. */
+  scenarios: [
+    {
+      label: "Look-alike domain",
+      title: "Extra, missing or swapped letters",
+      text: "A fake domain may differ from ours by a single character, or add words such as \"careers\" or \"hr\".",
+    },
+    {
+      label: "Fake recruiter",
+      title: "Copied identity on WhatsApp or LinkedIn",
+      text: "Fraudsters reuse real employees' names, photos and job titles. A familiar name or professional profile is not proof of identity.",
+    },
+    {
+      label: "Fake meeting invites",
+      title: "Training or \"knowledge transfer\" sessions",
+      text: "Invites to KT, induction or training calls for a project you never interviewed for, sent from addresses that are not @ubique-systems.com.",
+    },
+    {
+      label: "Offer-letter scam",
+      title: "Branded PDF plus a \"refundable\" fee",
+      text: "Fake offer letters can carry our logo, signatures, salary details and joining dates, then ask for a deposit to \"activate\" the offer.",
+    },
+    {
+      label: "Interview or training fee",
+      title: "Payment to book a slot",
+      text: "The payment may be called registration, scheduling, background verification or document processing. We never charge for any of these.",
+    },
+    {
+      label: "Equipment scam",
+      title: "Buy a laptop from an \"approved vendor\"",
+      text: "You are told to buy equipment, software or certification from a named supplier and promised reimbursement later.",
+    },
+    {
+      label: "OTP / KYC scam",
+      title: "\"Verification\" that collects your details",
+      text: "Requests for OTPs, banking passwords, card details or remote-access codes. No genuine hiring step needs any of these.",
+    },
+    {
+      label: "QR / UPI scam",
+      title: "\"Scan to receive\" that actually takes money",
+      text: "A QR code or UPI request presented as a refund, joining bonus or verification amount. Read exactly what your payment app says before approving.",
+    },
+    {
+      label: "Guaranteed placement",
+      title: "A paid shortcut to a Ubique Systems job",
+      text: "A consultant or \"internal contact\" offers to bypass our process for a fee. Paying a third party never secures a role with us.",
+    },
+  ],
+
+  /** Fictional sample message for "Anatomy of a scam". */
+  anatomy: {
+    sender: "HR Team, Ubique Systems",
+    address: "hr@ubique-system.com",
+    message:
+      "Congratulations! You have been selected for an SAP consultant project with our client. Please join tomorrow's knowledge-transfer session. To confirm your slot, pay a refundable onboarding fee of ₹2,499 within 2 hours. Your joining process will be activated once payment is received.",
+    flags: [
+      {
+        title: "Look-alike sender",
+        text: "ubique-system.com is missing the \"s\". It is not our domain.",
+      },
+      {
+        title: "Unexpected certainty",
+        text: "You are \"selected\" without a proper interview with our team.",
+      },
+      {
+        title: "Payment request",
+        text: "Calling it \"refundable\" does not make a recruitment fee genuine.",
+      },
+      {
+        title: "Artificial urgency",
+        text: "A short deadline is meant to stop you checking with us first.",
+      },
+    ],
+  },
+
+  /** Impersonation aimed at clients, vendors and partners. */
+  beyondRecruitment: [
+    "Fake vendor or supplier registration fees, said to be needed to work with Ubique Systems.",
+    "Purchase orders or procurement requests sent from look-alike domains.",
+    "Invoices or payment instructions that suddenly change our bank account details.",
+    "A \"consultant\" asking for money to secure a Ubique Systems contract or partnership.",
+    "Messages impersonating our leadership that ask for urgent transfers, gift cards or credentials.",
   ],
 
   steps: [

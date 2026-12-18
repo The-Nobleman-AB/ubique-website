@@ -1,3 +1,4 @@
+import FraudAlertBar from "@/components/layout/FraudAlertBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import OrganizationSchema from "@/components/seo/OrganizationSchema";
@@ -16,6 +17,8 @@ export default function SiteLayout({
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+
+      <FraudAlertBar />
 
       <Header />
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { ALERT_BAR_HEIGHT } from "./FraudAlertBar";
 import Logo from "./Logo";
 import RotatingPhone, { headerPhones } from "./RotatingPhone";
 import { usePathname } from "next/navigation";
@@ -24,7 +25,13 @@ export default function Header() {
   /* -------------------------------------------------- scroll state */
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // Sit below the fraud alert bar until it has scrolled out of view.
+      if (headerRef.current) {
+        headerRef.current.style.top = `${Math.max(0, ALERT_BAR_HEIGHT - window.scrollY)}px`;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -97,9 +104,10 @@ export default function Header() {
       <header
         ref={headerRef}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
+          "fixed inset-x-0 z-50 transition-colors duration-200",
           bar,
         )}
+        style={{ top: ALERT_BAR_HEIGHT }}
         data-surface={scrolled ? "light" : "dark"}
         onMouseLeave={scheduleClose}
       >

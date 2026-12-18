@@ -25,7 +25,7 @@ export default function CandidateNotice({
   return (
     <aside
       data-nosnippet
-      aria-label="Candidate safety notice"
+      aria-label="Recruitment fraud alert"
       className={cn(
         "rounded-control flex items-start gap-3 border px-4 py-3 text-sm leading-relaxed",
         dark
@@ -42,7 +42,7 @@ export default function CandidateNotice({
 
       <p>
         <span className={cn("font-semibold", dark ? "text-white" : "text-navy")}>
-          Candidate safety:
+          Fraud alert:
         </span>{" "}
         Ubique Systems only emails from{" "}
         <span className="font-semibold whitespace-nowrap">

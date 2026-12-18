@@ -17,7 +17,7 @@ const legal = [
   { name: "Privacy Policy", href: "/legal/privacy" },
   { name: "Cookie Policy", href: "/legal/cookies" },
   { name: "Terms of Use", href: "/legal/terms" },
-  { name: "Candidate security", href: "/candidate-security" },
+  { name: "Recruitment fraud alert", href: "/candidate-security" },
 ];
 
 export default function Footer() {
