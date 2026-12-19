@@ -21,13 +21,10 @@ export const candidateSecurity = {
   /** The look-alike domain used to impersonate us. */
   lookalikeDomain: "ubique-system.com",
 
-  /**
-   * Where candidates forward a message to have it checked.
-   * TODO: switch to a dedicated inbox (e.g. verify@) once IT has created it.
-   */
-  verifyEmail: "info@ubique-systems.com",
+  /** Where candidates forward a message to have it checked. */
+  verifyEmail: "verify@ubique-systems.com",
 
-  lastUpdated: "2026-12-18",
+  lastUpdated: "2026-12-19",
 
   headline: "Ubique Systems will never ask you for money",
 
@@ -44,6 +41,7 @@ export const candidateSecurity = {
   never: [
     "Ask for any payment, deposit or fee at any stage of recruitment or onboarding, or to secure a role or project.",
     "Ask for bank, card or payment details, or for passwords, PINs or one-time codes.",
+    "Ask for Aadhaar, PAN, passport, bank or salary documents before you have interviewed with our team and received an offer from an @ubique-systems.com address.",
     "Ask you to install remote-access apps on your phone or computer.",
     "Ask you to buy equipment, training or certification from a supplier we name.",
     "Interview candidates or make job offers only through WhatsApp, Telegram, SMS or personal email accounts such as Gmail or Yahoo.",
@@ -52,6 +50,7 @@ export const candidateSecurity = {
   warningSigns: [
     'You are asked to pay a fee, deposit or "refundable" amount.',
     "The sender's domain is not exactly ubique-systems.com.",
+    "Real @ubique-systems.com addresses appear in the CC line. That does not make an email genuine: check who it is from.",
     "You get an offer without a proper interview, or one that seems too good to be true.",
     "You are pressed to act quickly or to keep the offer confidential.",
     'You receive meeting, training or "knowledge transfer" invites from addresses you don\'t recognise.',
@@ -139,12 +138,17 @@ export const candidateSecurity = {
   anatomy: {
     sender: "HR Team, Ubique Systems",
     address: "hr@ubique-system.com",
+    cc: ["name.surname@ubique-systems.com", "onboarding@ubique-system.com"],
     message:
       "Congratulations! You have been selected for an SAP consultant project with our client. Please join tomorrow's knowledge-transfer session. To confirm your slot, pay a refundable onboarding fee of ₹2,499 within 2 hours. Your joining process will be activated once payment is received.",
     flags: [
       {
         title: "Look-alike sender",
         text: "ubique-system.com is missing the \"s\". It is not our domain.",
+      },
+      {
+        title: "Real addresses in CC",
+        text: "Genuine-looking @ubique-systems.com addresses in CC are there to make the email look internal. Only the From address counts.",
       },
       {
         title: "Unexpected certainty",

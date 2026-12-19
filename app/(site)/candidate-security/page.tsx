@@ -271,6 +271,12 @@ export default function CandidateSecurityPage() {
                   <span className="font-mono text-[#b42318]">
                     &lt;{cs.anatomy.address}&gt;
                   </span>
+                  <span className="text-muted mt-1 flex w-full flex-wrap gap-x-2 font-mono text-xs">
+                    <span>Cc:</span>
+                    {cs.anatomy.cc.map((address) => (
+                      <span key={address}>{address}</span>
+                    ))}
+                  </span>
                 </figcaption>
                 <blockquote className="text-ink mt-3 leading-relaxed">
                   {cs.anatomy.message}
@@ -283,7 +289,10 @@ export default function CandidateSecurityPage() {
 
             <ol className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:pt-24">
               {cs.anatomy.flags.map((flag, i) => (
-                <li key={flag.title} className="rounded-card bg-surface p-6">
+                <li
+                  key={flag.title}
+                  className="rounded-card bg-surface p-6 sm:last:col-span-2"
+                >
                   <span className="text-danger font-mono text-sm font-semibold">
                     0{i + 1}
                   </span>
