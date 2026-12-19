@@ -53,11 +53,11 @@ export const siteConfig = {
   },
 
   description:
-    "Established in 2000, Ubique Systems is an ISO 27001-certified IT recruitment and consulting partner with 500+ consultants worldwide. We build specialist technology teams across SAP, Oracle, Salesforce, Dynamics 365, cloud and data — in 15+ countries.",
+    "Established in 2000, Ubique Systems is an ISO/IEC 27001:2022-certified and SOC 2 Type II-attested IT recruitment and consulting partner with 500+ consultants worldwide. We build specialist technology teams across SAP, Oracle, Salesforce, Dynamics 365, cloud and data — in 15+ countries.",
 
   /** Short version for OG cards and meta descriptions with a tight budget. */
   descriptionShort:
-    "25+ years and 500+ consultants. ISO 27001-certified IT recruitment and consulting across 15+ countries.",
+    "25+ years and 500+ consultants. ISO/IEC 27001:2022-certified IT recruitment and consulting across 15+ countries.",
 
   email: "info@ubique-systems.com",
   phone: headquarters.phoneDisplay,
@@ -75,9 +75,14 @@ export const siteConfig = {
 
   certifications: [
     {
-      name: "ISO/IEC 27001",
+      name: "ISO/IEC 27001:2022",
       description:
         "Certified information security management — covering how we handle candidate and client data.",
+    },
+    {
+      name: "SOC 2 Type II",
+      description:
+        "Independent attestation of our security controls over a sustained audit period.",
     },
   ],
 

@@ -17,7 +17,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "India — Global Headquarters & Talent Network",
   description:
-    "Our global headquarters in Kolkata, with delivery centres in Bangalore and Pune. India talent clusters, skills coverage and hiring models for global organisations.",
+    "Our global headquarters in Kolkata, with a delivery centre in Bangalore. India talent clusters, skills coverage and hiring models for global organisations.",
   alternates: { canonical: absoluteUrl("/countries/india") },
 };
 

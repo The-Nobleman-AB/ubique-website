@@ -111,7 +111,7 @@ export default function OpenGraphImage() {
             display: "flex",
           }}
         >
-          ISO 27001-certified IT recruitment and consulting across 15+
+          ISO/IEC 27001:2022-certified IT recruitment and consulting across 15+
           countries.
         </div>
       </div>

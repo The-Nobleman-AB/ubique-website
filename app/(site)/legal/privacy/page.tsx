@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
           id: "security",
           heading: "Security",
           content: [
-            "Ubique Systems holds ISO/IEC 27001 certification for information security management. Data travels over TLS, access to recruitment systems and inboxes is restricted to the people who need it, and CVs are handled under our documented information security controls.",
+            "Ubique Systems holds ISO/IEC 27001:2022 certification for information security management and a SOC 2 Type II attestation. Data travels over TLS, access to recruitment systems and inboxes is restricted to the people who need it, and CVs are handled under our documented information security controls.",
             "No system is perfect. If you believe your data has been exposed, contact us immediately at the address above.",
           ],
         },

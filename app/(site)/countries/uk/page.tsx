@@ -28,7 +28,7 @@ export default function UnitedKingdomPage() {
       stats={[
         { value: "Canary Wharf", label: "London office" },
         { value: "IR35", label: "Status-assessed contracts" },
-        { value: "ISO 27001", label: "Certified data handling" },
+        { value: "ISO 27001", label: "2022-certified data handling" },
         { value: "24h", label: "Typical shortlist turnaround" },
       ]}
       capabilities={[

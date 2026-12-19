@@ -29,7 +29,7 @@ export default function UnitedStatesPage() {
         { value: "Connecticut", label: "US office" },
         { value: "Nationwide", label: "Placement coverage" },
         { value: "W2 & C2C", label: "Engagement models" },
-        { value: "ISO 27001", label: "Certified data handling" },
+        { value: "ISO 27001", label: "2022-certified data handling" },
       ]}
       capabilities={[
         {

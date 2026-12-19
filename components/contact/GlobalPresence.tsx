@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Mail, MapPin, Phone } from "lucide-react";
 
+import LocalTime from "@/components/contact/LocalTime";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
   additionalPresence,
@@ -28,19 +29,6 @@ const REGION_HREF: Record<Region, string> = {
   europe: "/countries/europe",
   americas: "/countries/americas",
 };
-
-/** Server-rendered local time. Accurate to the minute the page was built. */
-function localTime(timezone: string): string {
-  try {
-    return new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: timezone,
-    }).format(new Date());
-  } catch {
-    return "";
-  }
-}
 
 export default function GlobalPresence() {
   return (
@@ -125,8 +113,6 @@ function OfficeCard({ office }: { office: Office }) {
     ),
   );
 
-  const time = localTime(office.timezone);
-
   return (
     <div className="rounded-card border-line hover:shadow-card flex h-full flex-col border bg-white p-7 transition-shadow">
       <div className="flex flex-wrap items-center gap-2">
@@ -178,12 +164,7 @@ function OfficeCard({ office }: { office: Office }) {
           {office.email}
         </a>
 
-        {time && (
-          <span className="text-muted flex items-center gap-2.5">
-            <Clock size={15} aria-hidden="true" className="shrink-0" />
-            {time} local
-          </span>
-        )}
+        <LocalTime timezone={office.timezone} />
       </address>
 
       <a

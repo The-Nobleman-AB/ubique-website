@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Asia-Pacific — Delivery Centres & Technology Talent",
   description:
-    "Our largest delivery footprint: headquarters in Kolkata, centres in Bangalore and Pune, and an office in Ho Chi Minh City serving clients across Asia-Pacific.",
+    "Our largest delivery footprint: headquarters in Kolkata, a centre in Bangalore, and an office in Ho Chi Minh City serving clients across Asia-Pacific.",
   alternates: { canonical: absoluteUrl("/countries/asia-pacific") },
 };
 
@@ -24,13 +24,13 @@ export default function AsiaPacificPage() {
         { value: "Kolkata", label: "Global headquarters" },
         { value: "4", label: "Offices in the region" },
         { value: "24/5", label: "Follow-the-sun coverage" },
-        { value: "ISO 27001", label: "Certified data handling" },
+        { value: "ISO 27001", label: "2022-certified data handling" },
       ]}
       countries={[
         {
           name: "India",
           href: "/countries/india",
-          note: "Global headquarters in Kolkata, with delivery centres in Bangalore and Pune. The deepest talent pool we work with, and where most blended teams are staffed.",
+          note: "Global headquarters in Kolkata, with a delivery centre in Bangalore. The deepest talent pool we work with, and where most blended teams are staffed.",
         },
         {
           name: "Vietnam",

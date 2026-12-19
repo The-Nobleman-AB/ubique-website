@@ -31,7 +31,7 @@ const REGIONS: {
     region: "asia-pacific",
     href: "/countries/asia-pacific",
     headline: "Where most of our delivery capacity sits",
-    body: "Global headquarters in Kolkata, delivery centres in Bangalore and Pune, and an office in Ho Chi Minh City. This is the bench most of our European and US work draws on.",
+    body: "Global headquarters in Kolkata, a delivery centre in Bangalore, and an office in Ho Chi Minh City. This is the bench most of our European and US work draws on.",
   },
   {
     region: "europe",

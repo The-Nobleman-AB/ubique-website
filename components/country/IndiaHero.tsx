@@ -26,7 +26,7 @@ export default function IndiaHero() {
         { value: `${indian.length}`, label: "Offices & delivery centres" },
         { value: "Kolkata", label: "Global headquarters" },
         { value: "Bangalore", label: "Largest engineering hub" },
-        { value: "Pune", label: "Enterprise delivery centre" },
+        { value: "Since 2000", label: "Serving global clients" },
       ]}
     />
   );

@@ -19,7 +19,7 @@ export default function AboutHero() {
         { value: `${countryCount}+`, label: "Countries with a presence" },
         { value: `${offices.length}`, label: "Offices & delivery centres" },
         { value: `${practices.length}`, label: "Technology practices" },
-        { value: "ISO 27001", label: "Certified since day one" },
+        { value: "ISO 27001", label: "Certified to the 2022 standard" },
       ]}
       aside={
         <div className="rounded-panel shadow-panel overflow-hidden border border-white/10">

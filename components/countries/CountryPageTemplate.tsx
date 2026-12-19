@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Building2,
-  Clock,
   Mail,
   MapPin,
   Phone,
@@ -11,6 +10,7 @@ import {
 import { getPublishedJobs } from "@/lib/jobs";
 import { practices } from "@/data/practices";
 import { officesByCountry, type Office } from "@/data/offices";
+import LocalTime from "@/components/contact/LocalTime";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import CTABand from "@/components/ui/CTABand";
@@ -295,10 +295,7 @@ function OfficeBlock({ office }: { office: Office }) {
           {office.email}
         </a>
 
-        <span className="flex items-center gap-2.5 text-white/50">
-          <Clock size={15} aria-hidden="true" className="shrink-0" />
-          {office.timezone.replace(/_/g, " ")}
-        </span>
+        <LocalTime timezone={office.timezone} className="text-white/50" />
       </address>
 
       <a

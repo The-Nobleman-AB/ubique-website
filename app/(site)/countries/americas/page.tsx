@@ -24,7 +24,7 @@ export default function AmericasPage() {
         { value: "Norwalk", label: "Connecticut office" },
         { value: "Nationwide", label: "Placement coverage" },
         { value: "W2 & C2C", label: "Engagement models" },
-        { value: "ISO 27001", label: "Certified data handling" },
+        { value: "ISO 27001", label: "2022-certified data handling" },
       ]}
       countries={[
         {

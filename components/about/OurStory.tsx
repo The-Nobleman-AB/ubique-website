@@ -20,7 +20,7 @@ const chapters = [
   {
     era: "Today",
     title: "One partner across every market you operate in",
-    body: `Offices across Asia-Pacific, Europe and the Americas, ISO 27001-certified, and structured so a programme spanning five countries has one point of contact rather than five agencies. ${yearsInBusinessRounded}+ years in, the original belief has held up.`,
+    body: `Offices across Asia-Pacific, Europe and the Americas, ISO/IEC 27001:2022-certified and SOC 2 Type II-attested, and structured so a programme spanning five countries has one point of contact rather than five agencies. ${yearsInBusinessRounded}+ years in, the original belief has held up.`,
   },
 ];
 

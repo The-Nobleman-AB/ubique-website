@@ -36,8 +36,9 @@ export default function Footer() {
             </div>
 
             <p className="mt-5 max-w-sm leading-relaxed text-white/70">
-              An ISO 27001-certified IT recruitment and consulting partner,
-              helping organisations build specialist technology teams across{" "}
+              An ISO/IEC 27001:2022-certified and SOC 2 Type II-attested IT
+              recruitment and consulting partner, helping organisations build
+              specialist technology teams across{" "}
               {countryCount}+ countries.
             </p>
 
@@ -50,7 +51,9 @@ export default function Footer() {
                 className="text-accent mt-0.5 shrink-0"
               />
               <div>
-                <p className="text-sm font-semibold">ISO/IEC 27001 certified</p>
+                <p className="text-sm font-semibold">
+                  ISO/IEC 27001:2022 Certified
+                </p>
                 <p className="mt-0.5 text-xs leading-relaxed text-white/60">
                   Independently audited information security management.
                 </p>

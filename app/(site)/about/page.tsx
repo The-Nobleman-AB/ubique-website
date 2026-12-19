@@ -12,7 +12,7 @@ import { absoluteUrl, siteConfig, yearsInBusinessRounded } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Ubique Systems",
-  description: `An ISO 27001-certified IT recruitment and consulting firm, established in ${siteConfig.foundedYear} — ${yearsInBusinessRounded}+ years of enterprise delivery, headquartered in Kolkata with offices across Europe, Asia-Pacific and the Americas.`,
+  description: `An ISO/IEC 27001:2022-certified and SOC 2 Type II-attested IT recruitment and consulting firm, established in ${siteConfig.foundedYear} — ${yearsInBusinessRounded}+ years of enterprise delivery, headquartered in Kolkata with offices across Europe, Asia-Pacific and the Americas.`,
   alternates: { canonical: absoluteUrl("/about") },
 };
 

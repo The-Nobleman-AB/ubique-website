@@ -50,8 +50,8 @@ export default function FinalCTA() {
         </div>
 
         <p className="eyebrow mt-10 text-white/50">
-          Established {siteConfig.foundedYear} · {countryCount}+ countries · ISO
-          27001 certified
+          Established {siteConfig.foundedYear} · {countryCount}+ countries · ISO/IEC
+          27001:2022 · SOC 2 Type II
         </p>
 
         <div className="mt-14 flex flex-wrap justify-center gap-6">

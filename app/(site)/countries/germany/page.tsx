@@ -29,7 +29,7 @@ export default function GermanyPage() {
         { value: "Eching", label: "Office near Munich" },
         { value: "SAP", label: "Deepest practice" },
         { value: "DACH", label: "Region served" },
-        { value: "ISO 27001", label: "Certified data handling" },
+        { value: "ISO 27001", label: "2022-certified data handling" },
       ]}
       capabilities={[
         {

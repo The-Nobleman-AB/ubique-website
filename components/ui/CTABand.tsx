@@ -11,7 +11,7 @@ export interface CTABandProps {
   title: React.ReactNode;
   body?: React.ReactNode;
   actions: { label: string; href: string; variant?: "primary" | "ghost" }[];
-  /** Small reassurance line under the copy — defaults to the ISO 27001 note. */
+  /** Small reassurance line under the copy — defaults to the ISO 27001 / SOC 2 note. */
   note?: React.ReactNode | false;
   /** Sits inside a page section rather than spanning full width. */
   inset?: boolean;
@@ -37,7 +37,7 @@ export default function CTABand({
           <p className="mt-6 inline-flex items-center gap-2.5 text-sm text-white/60">
             <ShieldCheck size={16} aria-hidden="true" className="text-accent" />
             {note ??
-              "ISO 27001-certified handling of candidate and client data."}
+              "ISO/IEC 27001:2022-certified, SOC 2 Type II-attested handling of candidate and client data."}
           </p>
         )}
       </div>

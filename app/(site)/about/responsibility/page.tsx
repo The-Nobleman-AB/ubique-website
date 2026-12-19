@@ -24,7 +24,7 @@ export const metadata: Metadata = {
  * Corporate responsibility.
  *
  * Deliberately narrow. Everything in the "commitments" section is evidenced by
- * something the business already does — the ISO 27001 certification, the
+ * something the business already does — the ISO/IEC 27001:2022 certification and SOC 2 Type II attestation, the
  * compliance work behind every placement, the office network.
  *
  * The environmental and community sections are marked as needing real content
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 const commitments = [
   {
     title: "Information security",
-    evidence: "ISO/IEC 27001 certified",
-    body: "We hold personal data for thousands of candidates — CVs, contact details, work history, right-to-work documentation. Our information security management system is independently audited against ISO/IEC 27001, and access to candidate data is restricted to the consultants working on the relevant role.",
+    evidence: "ISO/IEC 27001:2022 certified · SOC 2 Type II",
+    body: "We hold personal data for thousands of candidates — CVs, contact details, work history, right-to-work documentation. Our information security management system is certified against ISO/IEC 27001:2022 and our controls are independently attested under SOC 2 Type II, and access to candidate data is restricted to the consultants working on the relevant role.",
   },
   {
     title: "Employment compliance",
@@ -164,7 +164,7 @@ export default function ResponsibilityPage() {
 
       <CTABand
         title="Running a supplier assessment?"
-        body={`Procurement and security questionnaires come to us regularly — send yours and we'll complete it properly. Our ISO 27001 certificate and data processing terms are available on request.`}
+        body={`Procurement and security questionnaires come to us regularly — send yours and we'll complete it properly. Our ISO/IEC 27001:2022 certificate, SOC 2 Type II report and data processing terms are available on request.`}
         actions={[
           { label: "Get in touch", href: "/contact" },
           {
